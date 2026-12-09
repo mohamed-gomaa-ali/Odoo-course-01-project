@@ -12,8 +12,9 @@
                 <field name="status"/>
                 <field name="post_code"/>
                 <field name="date_availability"/>
-                <field name="expected_price" optional="show"/>
-                <field name="selling_price" optional="show"/>
+                <field name="expected_price"/>
+                <field name="selling_price"/>
+                <field name="diff"/>
                 <field name="bed_rooms" optional="1"/>
                 <field name="living_area"/>
                 <field name="garage"/>
@@ -60,6 +61,7 @@
                             <field name="post_code" placeholder="Post Code"/>
                             <field name="expected_price" placeholder="Expected Price"/>
                             <field name="selling_price" placeholder="Selling Price"/>
+                            <field name="diff"/>
                             <field name="date_availability" placeholder="Date Availability"/>
                         </group>
 

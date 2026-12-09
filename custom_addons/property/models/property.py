@@ -1,19 +1,20 @@
-from odoo import models, fields
+from odoo import models, fields,api
 
 # database model for the property app and their columns
 class Property(models.Model):
     _name = 'property'
 
-    name = fields.Char(required = True, size = 25)
-    description = fields.Char(default = "bla bla bla", size = 250)
-    post_code = fields.Char(required = 1, default = 12345, size = 6)
+    name = fields.Char(required = True)
+    description = fields.Char()
+    post_code = fields.Char()
     date_availability = fields.Datetime(default = fields.Datetime.now())
-    expected_price = fields.Float(digits=(0,5))
-    selling_price = fields.Float(default = 200.00)
-    bed_rooms = fields.Integer(default = 2)
-    living_area = fields.Integer(default = 5)
-    garage = fields.Boolean(default = 1)
-    gardian_area = fields.Integer(default = 25)
+    expected_price = fields.Float()
+    selling_price = fields.Float()
+    diff = fields.Float(compute = "_compute_diff")
+    bed_rooms = fields.Integer()
+    living_area = fields.Integer()
+    garage = fields.Boolean()
+    gardian_area = fields.Integer()
     gardian_oriantaition = fields.Selection(
         [
             ("north", "North"),
@@ -47,6 +48,27 @@ class Property(models.Model):
         for rec in self:
             rec.status = 'sold'
 
+    # compute method to calculate the difference between expected price and selling price
+    @api.depends('expected_price', 'selling_price', 'owner_id.phone', 'status')
+    def _compute_diff(self):
+        for rec in self:
+            print("Hello from depends method")
+            print(rec)
+            rec.diff = rec.expected_price - rec.selling_price
+
+   # onchange method to show a warning message when the selling price is changed to a negative value
+    @api.onchange('selling_price')
+    def _onchange_selling_price(self):
+        for rec in self:
+            print("Hello from onchange method")
+            print(rec)
+            return {
+                'warning': {
+                    'title': "warning",
+                    'message': "The selling price has been changed to a negative value: %s" % rec.selling_price,
+                    'type': 'warning'
+                }
+            }
 
     # # Data tier constrains
     # # Make name as a Unique attribute in all rows
