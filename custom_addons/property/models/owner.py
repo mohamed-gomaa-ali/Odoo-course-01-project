@@ -7,6 +7,8 @@ class Owner(models.Model):
     name = fields.Char(required = 1)
     phone = fields.Char()
     address = fields.Char()
+    date_of_birth = fields.Date()
+    age = fields.Char(compute = "_compute_age")
     property_ids = fields.One2many("property", "owner_id")
     status = fields.Selection(
         [
@@ -29,3 +31,14 @@ class Owner(models.Model):
     def action_three_property(self):
         for rec in self:
           rec.status = 'three_property'
+
+    def _compute_age(self):
+        for rec in self:
+            if rec.date_of_birth:
+                today = fields.Date.today()
+
+                days = today.day - rec.date_of_birth.day
+                years = today.year - rec.date_of_birth.year
+                months = today.month - rec.date_of_birth.month
+
+                rec.age = f"{years}-{months}-{days}"
