@@ -5,7 +5,7 @@
         <field name="model">property</field>
         <field name="arch" type="xml">
             <!--the model "property" fields to show it in the list view-->
-            <list>
+            <list class = "header_custom">
                 <field name="name"/>
                 <field name="owner_id"/>
                 <field name="description"/>
@@ -54,7 +54,7 @@
                             <field name="name" placeholder="Enter your name"/>
                         </h1>
                     </div>
-                    <group>
+                    <group class="groups_custom">
                         <!--group General Info. for data-->
                         <group string  = "General Info.">
                             <field name="description" placeholder="Description"/>
@@ -73,13 +73,13 @@
                             <field name="garage" placeholder="Has Garage"/>
                             <field name="tag_ids" widget="many2many_tags"/>
                         </group>
+                        <group string="gardian">
+                            <field name="gardian_area"/>
+                            <field name="gardian_oriantaition"/>
+                        </group>
                     </group>
 
                     <!--group gardian-->
-                    <group string="gardian">
-                        <field name="gardian_area"/>
-                        <field name="gardian_oriantaition"/>
-                    </group>
                 </sheet>
             </form>
         </field>
